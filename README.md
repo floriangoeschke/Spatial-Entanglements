@@ -17,6 +17,7 @@ Florian Goeschke, Tangible Music Lab, University of Arts Linz 2024
 spatial-entanglements_interface.maxpat   main patch: Tense-gritter input, sound processing, spatialization
 spatial-entanglements_random.maxpat      autonomous version with randomised control
 snd/                                     source sounds (bees, drainpipe, flageolet, wood, wood-1)
+wet-dry-mixer.maxpat, harm-gran2~.maxpat   helper abstractions used by the patches
 ```
 
 ## Getting started
@@ -57,12 +58,35 @@ Set Wekinator to 9 inputs and 9 outputs. Use the `/wekinator/control/setInputNam
 ## Requirements
 
 - Max 8.3 or later. The patches were made in Max 8, and Max 9 also opens them. On Apple Silicon Macs, if an external such as `g.tfog~` does not load, start Max in Rosetta (Intel) mode.
-- IRCAM Spat 5
-- [RTC-lib](https://essl.at/works/rtc.html) (Real Time Composition Library) by Karlheinz Essl. It can also be installed from Max's Package Manager.
-- IRCAM's BITalino R-IoT library ([motion-analysis-max](https://github.com/Ircam-R-IoT/motion-analysis-max)). Both patches use its `max-bitalino-riot` motion-analysis abstractions `intensity`, `kick` and `still`.
-- CNMAT externals and the other third-party externals listed in each patch's dependencies
 - Wekinator, plus the Tense-gritter interfaces (ESP32, OSC over WiFi), for live play
 - An Ambisonics speaker setup, or binaural monitoring
+
+### Included in this repository
+
+| File | Source |
+|---|---|
+| `wet-dry-mixer.maxpat` | F. Goeschke |
+| `harm-gran2~.maxpat` | from the CNMAT Max externals, © UC Regents, see `LICENSE-CNMAT.txt` |
+
+Keep them in the same folder as the patches so Max finds them.
+
+### Install separately
+
+| Objects used | Library | Get it from |
+|---|---|---|
+| `spat5.*` | IRCAM Spat 5 | [IRCAM Forum](https://forum.ircam.fr/projects/detail/spat/) |
+| `lb`, `trans`, `random-ramp`, `serial-rhythm`, … | [RTC-lib](https://essl.at/works/rtc.html) by Karlheinz Essl | Max Package Manager |
+| `intensity`, `kick`, `still` | IRCAM BITalino R-IoT library | [motion-analysis-max](https://github.com/Ircam-R-IoT/motion-analysis-max) (`extras/max-bitalino-riot`) |
+| `gf`, `pipo` | IRCAM MuBu | Max Package Manager |
+| `OpenSoundControl`, `OSC-route`, `o.compose` | CNMAT externals / odot | [CNMAT](https://github.com/CNMAT/CNMAT-Externs), [odot](https://github.com/CNMAT/CNMAT-odot) |
+| `g.tfog~` | Gerhard Eckel's granular external | ask the author |
+| `autoscale20_aw`, `riotbitalino`, `Twinpeaks20` | aw_lib by Andreas Weixler | from the author |
+| `keysel`, `brownian` | _valislib | from the author |
+| `stpan1~` | MSP-Jimmies (IRCAM) | MSP-Jimmies 1.1 |
+| `-Peak` | "k obj" collection | from the author |
+| `vst~` | MNSpectralDroneMaker plug-in (Audio Unit), used in the `vst~` chain after `spat5.spat~` | plug-in vendor |
+
+If the Max Console shows "No such object", Max isn't seeing the folder where these libraries are installed. Add that folder (with subfolders) under **Options → File Preferences**. If it shows "incorrect architecture" or "couldn't be loaded", the external is Intel-only: start Max in Rosetta mode (Finder → Max app → Get Info → Open using Rosetta).
 
 ## Gallery
 
