@@ -31,7 +31,7 @@ The last command opens [Claude Code](https://claude.com/claude-code) in the proj
 
 This repository was compiled with the help of Claude (Anthropic). Claude helped prepare the patches, add the interaction gate and write this README.
 
-Open either patch in Max 8. The sound-file menu reads from `~/MAX 8/max-projects/spatial-entanglements/snd/`. If you clone the repo somewhere else, use **open soundfolder** in the patch to choose `snd/`.
+Open either patch in Max (8.3 or later). The sound-file menu reads from `~/MAX 8/max-projects/spatial-entanglements/snd/`. If you clone the repo somewhere else, use **open soundfolder** in the patch to choose `snd/`.
 
 ## Interaction gate
 
@@ -56,7 +56,7 @@ Set Wekinator to 9 inputs and 9 outputs. Use the `/wekinator/control/setInputNam
 
 ## Requirements
 
-- Max 8
+- Max 8.3 or later. The patches were made in Max 8, and Max 9 also opens them. On Apple Silicon Macs, if an external such as `g.tfog~` does not load, start Max in Rosetta (Intel) mode.
 - IRCAM Spat 5
 - [RTC-lib](https://essl.at/works/rtc.html) (Real Time Composition Library) by Karlheinz Essl. It can also be installed from Max's Package Manager.
 - IRCAM's BITalino R-IoT library ([motion-analysis-max](https://github.com/Ircam-R-IoT/motion-analysis-max)). Both patches use its `max-bitalino-riot` motion-analysis abstractions `intensity`, `kick` and `still`.
