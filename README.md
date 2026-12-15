@@ -79,7 +79,7 @@ Keep them in the same folder as the patches so Max finds them.
 | `riotbitalino`, `intensity`, `kick`, `still` | IRCAM BITalino R-IoT library | [motion-analysis-max](https://github.com/Ircam-R-IoT/motion-analysis-max) (`extras/max-bitalino-riot`) |
 | `pipo` (inside `intensity` and `kick`) | IRCAM MuBu | Max Package Manager |
 | `OpenSoundControl`, `OSC-route` (inside `harm-gran2~`) | CNMAT externals | [CNMAT-Externs](https://github.com/CNMAT/CNMAT-Externs) |
-| `g.tfog~` | Gerhard Eckel's granular external | ask the author |
+| `g.tfog~` | granular external by Gerhard Eckel[^1] | not publicly available; ask Gerhard Eckel (IEM Graz) |
 | `stpan1~` | MSP-Jimmies (IRCAM) | MSP-Jimmies 1.1 |
 | `crossfade~` | OMax 4 (IRCAM) | [OMax](https://github.com/DYCI2/OMax4) |
 | `between` | Samplor | Samplor package |
