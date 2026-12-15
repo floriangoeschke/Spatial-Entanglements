@@ -29,6 +29,8 @@ claude
 
 The last command opens [Claude Code](https://claude.com/claude-code) in the project folder. You can use it to explore the patches or adapt them.
 
+This repository was compiled with the help of Claude (Anthropic). Claude helped prepare the patches, add the interaction gate and write this README.
+
 Open either patch in Max 8. The sound-file menu reads from `~/MAX 8/max-projects/spatial-entanglements/snd/`. If you clone the repo somewhere else, use **open soundfolder** in the patch to choose `snd/`.
 
 ## Interaction gate
