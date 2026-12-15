@@ -94,7 +94,7 @@ The sensors also drive the sound directly, so the patch plays without Wekinator 
 | File | Source |
 |---|---|
 | `se.autoscale.maxpat` | tracks the range of each sensor value and rescales it to 0–1 (made for this project) |
-| `harm-gran2~.maxpat` | from the CNMAT Max externals, © UC Regents, see `LICENSE-CNMAT.txt` |
+| `harm-gran2~.maxpat` | from the CNMAT Max externals, © UC Regents, see `licenses/CNMAT.txt` |
 
 Keep them in the same folder as the patches so Max finds them.
 
@@ -125,6 +125,12 @@ If the Max Console shows "No such object", Max isn't seeing the folder where the
 <sub>Spatial Entanglements at SMC 2023 Stockholm © Major Design (G. Fazekas)</sub>
 
 Video: https://vimeo.com/838339681 · Project page: [Behance](https://www.behance.net/gallery/173587209/SPATIAL-ENTANGLEMENTS)
+
+## License
+
+Spatial Entanglements © Florian Goeschke. The patches, the SuperCollider code, the sounds and this documentation are licensed under [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/); the full text is in [`LICENSE`](LICENSE). You may share and adapt the work for non-commercial purposes if you credit the author and release your adaptations under the same licence.
+
+Exceptions: `harm-gran2~.maxpat` comes from the CNMAT Max externals and is under CNMAT's licence (see [`licenses/CNMAT.txt`](licenses/CNMAT.txt)). The photos in the Gallery belong to their photographers. The third-party libraries listed under Requirements are not part of this repository and keep their own licences.
 
 ## References
 
