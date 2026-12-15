@@ -18,6 +18,7 @@ spatial-entanglements_interface.maxpat   main patch: Tense-gritter input, sound 
 spatial-entanglements_random.maxpat      autonomous version with randomised control
 snd/                                     source sounds (bees, drainpipe, flageolet, wood, wood-1)
 se.autoscale.maxpat, harm-gran2~.maxpat    helper abstractions used by the patches
+sc/                                        SuperCollider version (open alternative, see sc/README.md)
 ```
 
 ## Getting started
@@ -33,6 +34,10 @@ The last command opens [Claude Code](https://claude.com/claude-code) in the proj
 This repository was compiled with the help of Claude (Anthropic). Claude helped prepare the patches, add the interaction gate and write this README.
 
 Open either patch in Max (8.3 or later). The sound-file menu reads from `~/MAX 8/max-projects/spatial-entanglements/snd/`. If you clone the repo somewhere else, use **open soundfolder** in the patch to choose `snd/`.
+
+## SuperCollider version
+
+The `sc/` folder contains a SuperCollider port of the installation. It is published next to the Max patches as an open alternative. It needs no third-party externals: only SuperCollider itself, plus the optional Ambisonic Toolkit for decoding. It runs natively on Apple Silicon, Windows and Linux. It uses the same OSC ports and the same mapping of parameters to the three Tense-gritters, and it has the same interaction gate and a random mode. See [sc/README.md](sc/README.md).
 
 ## Interaction gate
 
@@ -83,7 +88,8 @@ Keep them in the same folder as the patches so Max finds them.
 | `stpan1~` | MSP-Jimmies (IRCAM) | MSP-Jimmies 1.1 |
 | `crossfade~` | OMax 4 (IRCAM) | [OMax](https://github.com/DYCI2/OMax4) |
 | `between` | Samplor | Samplor package |
-| `vst~` | MNSpectralDroneMaker plug-in (Audio Unit), used in the `vst~` chain after `spat5.spat~` | plug-in vendor |
+| `vst~` after `spat5.spat~` | IEM Plug-in Suite: SimpleDecoder (3rd-order Ambisonics → 12 speakers + sub), MultiEQ, OmniCompressor | [plugins.iem.at](https://plugins.iem.at) (free, open source) |
+| `vst~` in `p rev` | MNSpectralDroneMaker plug-in (Audio Unit) | plug-in vendor |
 
 If the Max Console shows "No such object", Max isn't seeing the folder where these libraries are installed. Add that folder (with subfolders) under **Options → File Preferences**. If it shows "incorrect architecture" or "couldn't be loaded", the external is Intel-only: start Max in Rosetta mode (Finder → Max app → Get Info → Open using Rosetta).
 
