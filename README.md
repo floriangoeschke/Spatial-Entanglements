@@ -2,12 +2,10 @@
 
 **A relational musical instrument for collaborative spatial sound.**
 
-It is meant for audiences to interact with spatial sound. Visitors become the players.
-
 ![Spatial Entanglements at Ars Electronica 2024](https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/255b1d173587209.6766992f92751.jpg)
 <sub>Spatial Entanglements at Ars Electronica 2024 © Bogi Nagy</sub>
 
-*Spatial Entanglements* is a performative installation. It is made of a mobile 12.1-channel full-sphere Ambisonics dome and three tangible interfaces called "Tense-gritters". The dome is a lightweight tensegrity structure. Each Tense-gritter is a small tensegrity in which the rubber-cord strings are also stretch sensors. An ESP32 with a motion sensor sits at the centre of each Tense-gritter and sends its data to Max/MSP over WiFi using OSC. The motion sensors inside the interfaces control the parameters of a granular synthesis engine.[^1][^2] The sensor data is analysed with Wekinator and mapped to sound processing and to spatialization with IRCAM Spat.
+*Spatial Entanglements* is a performative installation meant for audiences to interact with spatial sound. It is made of a mobile 12.1-channel full-sphere Ambisonics dome and three tangible interfaces called "Tense-gritters". The dome is a lightweight tensegrity structure. Each Tense-gritter is a small tensegrity in which the rubber-cord strings are also stretch sensors. An ESP32 with a motion sensor sits at the centre of each Tense-gritter and sends its data to Max/MSP over WiFi using OSC. The motion sensors inside the interfaces control the parameters of a granular synthesis engine.[^1][^2] The sensor data is analysed with Wekinator and mapped to sound processing and to spatialization with IRCAM Spat.
 
 The design builds on ideas from serial composition, where the spatial movement of sound is one musical parameter alongside pitch, duration, intensity and timbre.[^3] These parameters are split across the interfaces, and each interface controls only a few of them. Sound only happens when the players interact, so the participants temporarily form a *spatial audio ensemble*.
 
