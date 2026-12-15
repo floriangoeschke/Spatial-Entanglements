@@ -35,6 +35,20 @@ This repository was compiled with the help of Claude (Anthropic). Claude helped 
 
 Open either patch in Max (8.3 or later). The sound-file menu reads from `~/MAX 8/max-projects/spatial-entanglements/snd/`. If you clone the repo somewhere else, use **open soundfolder** in the patch to choose `snd/`.
 
+## Speaker layout
+
+The dome is a mobile 12.1 system. It has 12 speakers on the vertices of an **icosahedron** standing on one of its triangular faces, plus one subwoofer. The vertices form four rings of three speakers, with each ring rotated 60° against the one below:
+
+| Output | Ring | Azimuth | Elevation |
+|---|---|---|---|
+| 1, 2, 3 | bottom | 240°, 0°, 120° | −52.6° |
+| 4, 5, 6 | lower middle | 180°, 300°, 60° | −10.8° |
+| 7, 8, 9 | upper middle | 240°, 0°, 120° | +10.8° |
+| 10, 11, 12 | top | 180°, 300°, 60° | +52.6° |
+| 13 | subwoofer | – | – |
+
+Azimuth is measured clockwise from the front (0°), as in Spat. In the Max patch, Spat encodes 3rd-order Ambisonics, and the IEM SimpleDecoder decodes it to these 12 outputs and the sub. The speaker list in `p sources+speakers` rounds the elevations to ±22.5° and ±67.5°. That makes no difference there, because Spat doesn't decode. The SuperCollider version uses the exact icosahedron angles.
+
 ## SuperCollider version
 
 The `sc/` folder contains a SuperCollider port of the installation. It is published next to the Max patches as an open alternative. It needs no third-party externals: only SuperCollider itself, plus the optional Ambisonic Toolkit for decoding. It runs natively on Apple Silicon, Windows and Linux. It uses the same OSC ports and the same mapping of parameters to the three Tense-gritters, and it has the same interaction gate and a random mode. See [sc/README.md](sc/README.md).

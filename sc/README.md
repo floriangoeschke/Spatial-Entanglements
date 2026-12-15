@@ -59,6 +59,8 @@ Everything you might want to change is in `se.cfg` at the top of the script:
 - motion-feature thresholds
 - harmonizer presets
 
+**Speaker layout.** The 12 speakers sit on the vertices of an icosahedron standing on one face: rings of three at −52.6°, −10.8°, +10.8° and +52.6° elevation, with the subwoofer on output 13. The main README has the full table.
+
 **Test speakers** in the window sends a short noise burst to each speaker in turn, then to the sub. Use it to check that the channel order and the left/right orientation match your dome.
 
 ## Differences from the Max version

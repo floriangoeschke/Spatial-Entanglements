@@ -29,13 +29,14 @@ se.cfg = (
     sndDir:      (thisProcess.nowExecutingPath !? { |p| p.dirname.dirname +/+ "snd" })
                  ?? { "~/spatial-entanglements/snd".standardizePath },
 
-    // 12-speaker dome, as in Max's p sources+speakers: [azimuth, elevation] in degrees
-    // (Spat convention: azimuth clockwise from the front)
+    // 12 speakers on the vertices of an icosahedron standing on one face:
+    // four rings of three, channel order as in Max's p sources+speakers.
+    // [azimuth, elevation] in degrees, azimuth clockwise from the front (Spat convention).
     speakers: [
-        [240, -67.5], [  0, -67.5], [120, -67.5],
-        [180, -22.5], [300, -22.5], [ 60, -22.5],
-        [240,  22.5], [  0,  22.5], [120,  22.5],
-        [180,  67.5], [300,  67.5], [ 60,  67.5]
+        [240, -52.62], [  0, -52.62], [120, -52.62],
+        [180, -10.81], [300, -10.81], [ 60, -10.81],
+        [240,  10.81], [  0,  10.81], [120,  10.81],
+        [180,  52.62], [300,  52.62], [ 60,  52.62]
     ],
     firstOut: 0,          // first speaker output
     subOut:   12,         // subwoofer output (13th channel)
