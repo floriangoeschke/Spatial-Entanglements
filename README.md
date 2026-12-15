@@ -81,7 +81,7 @@ Keep them in the same folder as the patches so Max finds them.
 | `OpenSoundControl`, `OSC-route` (inside `harm-gran2~`) | CNMAT externals | [CNMAT-Externs](https://github.com/CNMAT/CNMAT-Externs) |
 | `g.tfog~` | Gerhard Eckel's granular external | ask the author |
 | `autoscale20_aw` (uses `Twinpeaks20` and `-Peak`), `riotbitalino` | aw_lib by Andreas Weixler[^4] | from the author |
-| `keysel` | _valislib | from the author |
+| `keysel` | _valislib by Wolfgang Musil | from the author |
 | `stpan1~` | MSP-Jimmies (IRCAM) | MSP-Jimmies 1.1 |
 | `crossfade~` | OMax 4 (IRCAM) | [OMax](https://github.com/DYCI2/OMax4) |
 | `between` | Samplor | Samplor package |
