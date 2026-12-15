@@ -70,7 +70,6 @@ Set Wekinator to 9 inputs and 9 outputs. Use the `/wekinator/control/setInputNam
 <img src="https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/e1e098173587209.659f017d2b96c.jpg" width="49%">
 <img src="https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/6d3f74173587209.659f017d31ffe.jpg" width="49%">
 <img src="https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/ab9963173587209.6661a5f8c613e.jpeg" width="49%"
-<img src="https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/3ea172173587209.6766992eee376.jpeg" width="49%">
 </p>
 <sub>Spatial Entanglements at SMC 2023 Stockholm © Major Design (G. Fazekas)</sub>
 
