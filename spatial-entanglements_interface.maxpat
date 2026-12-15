@@ -13421,24 +13421,6 @@
 							},
 							{
 								"box": {
-									"id": "obj-8",
-									"maxclass": "newobj",
-									"numinlets": 0,
-									"numoutlets": 1,
-									"outlettype": [
-										""
-									],
-									"patching_rect": [
-										150.0,
-										100.0,
-										19.0,
-										22.0
-									],
-									"text": "lb"
-								}
-							},
-							{
-								"box": {
 									"id": "obj-104",
 									"linecount": 2,
 									"maxclass": "message",
@@ -34484,24 +34466,6 @@
 							},
 							{
 								"box": {
-									"id": "obj-1",
-									"maxclass": "newobj",
-									"numinlets": 0,
-									"numoutlets": 1,
-									"outlettype": [
-										""
-									],
-									"patching_rect": [
-										25.0,
-										75.0,
-										18.0,
-										22.0
-									],
-									"text": "lb"
-								}
-							},
-							{
-								"box": {
 									"id": "obj-54",
 									"maxclass": "comment",
 									"numinlets": 1,
@@ -52965,30 +52929,6 @@
 											},
 											{
 												"box": {
-													"id": "obj-102",
-													"maxclass": "newobj",
-													"numinlets": 1,
-													"numoutlets": 3,
-													"outlettype": [
-														"list",
-														"list",
-														"list"
-													],
-													"patching_rect": [
-														760.0,
-														585.0,
-														40.0,
-														22.0
-													],
-													"saved_object_attributes": {
-														"parameter_enable": 0,
-														"parameter_mappable": 0
-													},
-													"text": "gf"
-												}
-											},
-											{
-												"box": {
 													"bgcolor": [
 														0.717647058823529,
 														0.031372549019608,
@@ -68229,10 +68169,6 @@
 			},
 			{
 				"name": "g.tfog~.mxo",
-				"type": "iLaX"
-			},
-			{
-				"name": "gf.mxo",
 				"type": "iLaX"
 			},
 			{

@@ -47568,30 +47568,6 @@
 											},
 											{
 												"box": {
-													"id": "obj-102",
-													"maxclass": "newobj",
-													"numinlets": 1,
-													"numoutlets": 3,
-													"outlettype": [
-														"list",
-														"list",
-														"list"
-													],
-													"patching_rect": [
-														760.0,
-														585.0,
-														40.0,
-														22.0
-													],
-													"saved_object_attributes": {
-														"parameter_enable": 0,
-														"parameter_mappable": 0
-													},
-													"text": "gf"
-												}
-											},
-											{
-												"box": {
 													"bgcolor": [
 														0.717647058823529,
 														0.031372549019608,
@@ -49932,30 +49908,6 @@
 										22.0
 									],
 									"sig": 0.0
-								}
-							},
-							{
-								"box": {
-									"id": "obj-102",
-									"maxclass": "newobj",
-									"numinlets": 1,
-									"numoutlets": 3,
-									"outlettype": [
-										"list",
-										"list",
-										"list"
-									],
-									"patching_rect": [
-										760.0,
-										585.0,
-										40.0,
-										22.0
-									],
-									"saved_object_attributes": {
-										"parameter_enable": 0,
-										"parameter_mappable": 0
-									},
-									"text": "gf"
 								}
 							},
 							{
@@ -60397,10 +60349,6 @@
 			},
 			{
 				"name": "pipo.mxo",
-				"type": "iLaX"
-			},
-			{
-				"name": "gf.mxo",
 				"type": "iLaX"
 			},
 			{

@@ -65,7 +65,7 @@ Set Wekinator to 9 inputs and 9 outputs. Use the `/wekinator/control/setInputNam
 
 | File | Source |
 |---|---|
-| `wet-dry-mixer.maxpat` | F. Goeschke |
+| `wet-dry-mixer.maxpat` | Wolfgang Musil |
 | `harm-gran2~.maxpat` | from the CNMAT Max externals, © UC Regents, see `LICENSE-CNMAT.txt` |
 
 Keep them in the same folder as the patches so Max finds them.
@@ -77,13 +77,14 @@ Keep them in the same folder as the patches so Max finds them.
 | `spat5.*` | IRCAM Spat 5 | [IRCAM Forum](https://forum.ircam.fr/projects/detail/spat/) |
 | `lb`, `trans`, `random-ramp`, `serial-rhythm`, … | [RTC-lib](https://essl.at/works/rtc.html) by Karlheinz Essl | Max Package Manager |
 | `intensity`, `kick`, `still` | IRCAM BITalino R-IoT library | [motion-analysis-max](https://github.com/Ircam-R-IoT/motion-analysis-max) (`extras/max-bitalino-riot`) |
-| `gf`, `pipo` | IRCAM MuBu | Max Package Manager |
+| `pipo` (inside `intensity` and `kick`) | IRCAM MuBu | Max Package Manager |
 | `OpenSoundControl`, `OSC-route` (inside `harm-gran2~`) | CNMAT externals | [CNMAT-Externs](https://github.com/CNMAT/CNMAT-Externs) |
 | `g.tfog~` | Gerhard Eckel's granular external | ask the author |
-| `autoscale20_aw`, `riotbitalino`, `Twinpeaks20` | aw_lib by Andreas Weixler | from the author |
-| `keysel`, `brownian` | _valislib | from the author |
+| `autoscale20_aw` (uses `Twinpeaks20` and `-Peak`), `riotbitalino` | aw_lib by Andreas Weixler[^4] | from the author |
+| `keysel` | _valislib | from the author |
 | `stpan1~` | MSP-Jimmies (IRCAM) | MSP-Jimmies 1.1 |
-| `-Peak` | "k obj" collection | from the author |
+| `crossfade~` | OMax 4 (IRCAM) | [OMax](https://github.com/DYCI2/OMax4) |
+| `between` | Samplor | Samplor package |
 | `vst~` | MNSpectralDroneMaker plug-in (Audio Unit), used in the `vst~` chain after `spat5.spat~` | plug-in vendor |
 
 If the Max Console shows "No such object", Max isn't seeing the folder where these libraries are installed. Add that folder (with subfolders) under **Options → File Preferences**. If it shows "incorrect architecture" or "couldn't be loaded", the external is Intel-only: start Max in Rosetta mode (Finder → Max app → Get Info → Open using Rosetta).
@@ -105,6 +106,8 @@ Video: https://vimeo.com/838339681 · Project page: [Behance](https://www.behanc
 [^2]: K. Essl, *RTC-lib – Real Time Composition Library*, https://essl.at/works/rtc.html
 
 [^3]: K. Stockhausen, "Musik im Raum" (1958). In: *Texte zur Musik*, Vol. 1, DuMont, Cologne, 1963.
+
+[^4]: A. Weixler, *aw_lib*, a library of Max abstractions and externals by Andreas Weixler.
 
 - E. Tomás, F. Goeschke, M. Kaltenbrunner, "Exploring Design Patterns for Spatial Instruments: User-Driven Strategies, Spatialized Synthesis and Loudspeaker Topologies", NIME 2024. https://nime.org/proceedings/2024/nime2024_19.pdf
 - F. Goeschke, "The SonIcosahedron – a spatial (auto)instrument", NIME 2021. https://doi.org/10.21428/92fbeb44.7dca3414
