@@ -78,7 +78,7 @@ Keep them in the same folder as the patches so Max finds them.
 | `lb`, `trans`, `random-ramp`, `serial-rhythm`, … | [RTC-lib](https://essl.at/works/rtc.html) by Karlheinz Essl | Max Package Manager |
 | `intensity`, `kick`, `still` | IRCAM BITalino R-IoT library | [motion-analysis-max](https://github.com/Ircam-R-IoT/motion-analysis-max) (`extras/max-bitalino-riot`) |
 | `gf`, `pipo` | IRCAM MuBu | Max Package Manager |
-| `OpenSoundControl`, `OSC-route`, `o.compose` | CNMAT externals / odot | [CNMAT](https://github.com/CNMAT/CNMAT-Externs), [odot](https://github.com/CNMAT/CNMAT-odot) |
+| `OpenSoundControl`, `OSC-route` (inside `harm-gran2~`) | CNMAT externals | [CNMAT-Externs](https://github.com/CNMAT/CNMAT-Externs) |
 | `g.tfog~` | Gerhard Eckel's granular external | ask the author |
 | `autoscale20_aw`, `riotbitalino`, `Twinpeaks20` | aw_lib by Andreas Weixler | from the author |
 | `keysel`, `brownian` | _valislib | from the author |
