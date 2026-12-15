@@ -47,7 +47,7 @@ The dome is a mobile 12.1 system. It has 12 speakers on the vertices of an **ico
 | 10, 11, 12 | top | 180°, 300°, 60° | +52.6° |
 | 13 | subwoofer | – | – |
 
-Azimuth is measured clockwise from the front (0°), as in Spat. In the Max patch, Spat encodes 3rd-order Ambisonics, and the IEM SimpleDecoder decodes it to these 12 outputs and the sub. The speaker list in `p sources+speakers` rounds the elevations to ±22.5° and ±67.5°. That makes no difference there, because Spat doesn't decode. The SuperCollider version uses the exact icosahedron angles.
+Azimuth is measured clockwise from the front (0°), as in Spat. In the Max patch, Spat encodes 3rd-order Ambisonics, and the SimpleDecoder from the [IEM Plug-in Suite](https://plugins.iem.at) decodes it to these 12 outputs and the subwoofer on output 13. The speaker list in `p sources+speakers` rounds the elevations to ±22.5° and ±67.5°. That makes no difference there, because Spat doesn't decode. The SuperCollider version uses the exact icosahedron angles.
 
 ## SuperCollider version
 
@@ -69,10 +69,19 @@ The interface patch exchanges data with [Wekinator](http://www.wekinator.org) ov
 
 | Direction | Address | Port | Data |
 |---|---|---|---|
-| Max → Wekinator | `/wek/inputs` | `127.0.0.1:6448` | 9 sensor values |
-| Wekinator → Max | `/wek/outputs` | `12000` | 9 values, sent on to `str-1` … `str-9` |
+| Max → Wekinator | `/wek/inputs` | `127.0.0.1:6448` | 9 values, sent at most every 33 ms: A flex 1, flex 2; B flex 1, flex 2, stretch; C flex 1, flex 2, flex 3, stretch |
+| Wekinator → Max | `/wek/outputs` | `12000` | 9 values (0–1), sent on to `str-1` … `str-9` |
 
-Set Wekinator to 9 inputs and 9 outputs. Use the `/wekinator/control/setInputNames` message in `p "Weki settings"` to name the inputs (`slider1` … `slider9`). The sensor values also reach `str-1` … `str-9` directly, so the patch makes sound without Wekinator running. The random patch does not use Wekinator.
+Set Wekinator to 9 inputs and 9 outputs, each output in the range 0–1. Use the `/wekinator/control/setInputNames` message in `p "Weki settings"` to name the inputs (`slider1` … `slider9`). These outputs are connected to sound parameters:
+
+| Output | Receiver | Controls |
+|---|---|---|
+| 1 | `r str-1` in `p pitch` | grain pitch (transposition ×0.7–1.4) |
+| 2 | `r str-2` in `p filter` | filter Q (1–10) |
+| 3 | `r str-3` on the main level | ring-mod mix |
+| 4–9 | `str-4` … `str-9` | free for your own mappings |
+
+The sensors also drive the sound directly, so the patch plays without Wekinator running. The random patch does not use Wekinator.
 
 ## Requirements
 
@@ -97,7 +106,7 @@ Keep them in the same folder as the patches so Max finds them.
 | `lb`, `trans`, `random-ramp`, `serial-rhythm`, … | [RTC-lib](https://essl.at/works/rtc.html) by Karlheinz Essl | Max Package Manager |
 | `riotbitalino`, `intensity`, `kick`, `still` | IRCAM BITalino R-IoT library | [motion-analysis-max](https://github.com/Ircam-R-IoT/motion-analysis-max) (`extras/max-bitalino-riot`) |
 | `pipo` (inside `intensity` and `kick`) | IRCAM MuBu | Max Package Manager |
-| `OpenSoundControl`, `OSC-route` (inside `harm-gran2~`) | CNMAT externals | [CNMAT-Externs](https://github.com/CNMAT/CNMAT-Externs) |
+| `OSC-route` (inside `harm-gran2~`) | CNMAT externals | [CNMAT-Externs](https://github.com/CNMAT/CNMAT-Externs) |
 | `g.tfog~` | granular external by Gerhard Eckel[^1] | not publicly available; ask Gerhard Eckel (IEM Graz) |
 | `stpan1~` | MSP-Jimmies (IRCAM) | MSP-Jimmies 1.1 |
 | `crossfade~` | OMax 4 (IRCAM) | [OMax](https://github.com/DYCI2/OMax4) |

@@ -30,9 +30,11 @@ This matches the Max patch: `p shredder` → `p Harmonizer` → `p Ringmodulator
 
 | Tense-gritter | OSC port | Controls |
 |---|---|---|
-| A | 44442 | **grains:** quaternion w = pitch (×0.7–1.4), x = position in the sound, y = grain length (100–2000 ms), z = grain rate (8–256 ms) and volume; flex 1+2 = pitch |
-| B | 44443 | **timbre:** quaternion w/x/y/z = levels of the 4 harmonizer voices, w = filter Q, x = ring-mod mix; flex 1+2 = filter frequency |
-| C | 44444 | **space:** orientation (quaternion → yaw/pitch) = azimuth and elevation of the 8 sources; flex 2+3 = ring-mod mix |
+| A | 44442 | **grains:** flex 1+2 = pitch (×0.7–1.4); quaternion x = position in the sound, y = grain length (100–2000 ms), z = grain rate (8–256 ms) and volume |
+| B | 44443 | **timbre:** quaternion w/x/y/z = levels of the 4 harmonizer voices; flex 1+2 = filter frequency |
+| C | 44444 | **space:** orientation (quaternion → yaw/pitch) = azimuth and elevation of the 8 sources |
+
+The filter Q (1) and the ring-mod mix (76/127) stay fixed unless Wekinator controls them, as in the Max patch.
 
 Each interface sends `/esp/flexValue1…3`, `/esp/stretchValue3|4`, `/esp/accel`, `/esp/gyro` and `/esp/quat`, the same as for the Max patch.
 
@@ -44,7 +46,7 @@ Each interface sends `/esp/flexValue1…3`, `/esp/stretchValue3|4`, `/esp/accel`
 
 **Interaction gate.** The sound fades in when at least 2 players move at the same time (gyro magnitude ≥ 0.3, with a 1.5 s hold). Use **Bypass gate** for soundcheck.
 
-**Wekinator.** The 9 flex and stretch values are sent to `127.0.0.1:6448` as `/wek/inputs`. Outputs arriving on port 12000 (`/wek/outputs`) are stored in `~se.weki` and passed to the hook `~se.onWeki`, where you can map them. In the Max patch, the Wekinator outputs aren't connected to any sound parameter either.
+**Wekinator.** The 9 flex and stretch values are sent to `127.0.0.1:6448` as `/wek/inputs`, in the same order as the Max patch. Outputs arriving on port 12000 (`/wek/outputs`, range 0–1) are mapped as in Max: output 1 → grain pitch, 2 → filter Q, 3 → ring-mod mix. Outputs 4–9 are free; they are stored in `~se.weki`, and you can map them in `~se.onWeki`.
 
 ## Settings
 
@@ -74,6 +76,6 @@ Everything you might want to change is in `se.cfg` at the top of the script:
 | Spat HOA 3rd order + IEM SimpleDecoder, MultiEQ, OmniCompressor | ATK HOA (2nd order by default) or direct panning, plus a limiter |
 | R-IoT `intensity` / `kick` / `still` | simplified versions of the same three features |
 
-Spat's perceptual parameters (presence, warmth, brilliance) aren't ported.
+Spat's perceptual parameters (presence, warmth, brilliance), which C's flex sensors control in Max, aren't ported.
 
 The script has been run with SuperCollider 3.13 using a dummy audio driver. A test with simulated sensor data checked the gate behaviour (one player stays silent, two players open it), the signal levels through every stage, the kicks and random mode. It has **not** been tested on the dome itself, and the ATK path hasn't been tested yet. Please check the speaker order and the levels on site.

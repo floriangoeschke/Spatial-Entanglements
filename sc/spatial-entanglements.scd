@@ -95,7 +95,13 @@ se.players = 3.collect { |i|
     )
 };
 se.weki = 0 ! 9;
-se.onWeki = { |self, values| };       // hook: map Wekinator outputs here (see README)
+se.onWeki = { |self, v|               // Wekinator outputs (0..1), as in the Max patch
+    se.syn !? {
+        v[0] !? { se.syn.grains.set(\rate, se.tlog(v[0] * 127, *se.cfg.transp)) };  // out 1 -> grain pitch
+        v[1] !? { se.syn.filter.set(\q, v[1].linlin(0, 1, 1, 10)) };                 // out 2 -> filter Q
+        v[2] !? { se.syn.ring.set(\mix, v[2].clip(0, 1)) };                          // out 3 -> ring-mod mix
+    };                                                                               // outs 4-9: free
+};
 se.randomMode = false;
 se.gateOpen = false;
 se.harmPreset = 0;
@@ -129,7 +135,7 @@ s.waitForBoot {
     // ---- grain engine (Max: p shredder with g.tfog~)
     SynthDef(\se_grains, { |out, buf, envbuf, period = 100, dur = 500, rate = 1,
                             pos = 0.5, posJitter = 0.01, amp = 0.5|
-        var trig = TDuty.ar(Dwhite(0.5, 1.5) * (period.max(4) / 1000));  // Max: Random-speed (+/- 50 %)
+        var trig = Impulse.ar(1000 / period.lag(0.05).max(4));            // Max: p rhythm metro
         var p = (pos.lag(0.05) + TRand.ar(posJitter.neg, posJitter, trig)).wrap(0, 1); // Random-offset
         var sig = GrainBuf.ar(1, trig, dur.lag(0.05) / 1000, buf, rate.lag(0.05), p, 4, 0, envbuf, 512);
         Out.ar(out, sig * amp.lag(0.1));
@@ -278,14 +284,13 @@ s.waitForBoot {
     se.mapA = { |self, p|
         var q = p.quat;
         se.syn.grains.set(
-            \rate,   se.tlog(q[0].linlin(-1, 1, 0, 127), *se.cfg.transp),
             \pos,    q[1].linlin(-1, 1, 0, 1),
             \dur,    se.tlog(q[2].linlin(-1, 1, 0, 127), *se.cfg.grainDur),
             \period, se.tlog(q[3].linlin(-1, 1, 0, 127), *se.cfg.grainPeriod),
             \amp,    0.5 * q[3].linlin(-1, 1, 0.8, 1) * se.gainCurve(q[3].linlin(-1, 1, 80, 140))
         );
     };
-    se.mapAflex = { |self, p|   // average of flex 1 and 2 also sets the pitch
+    se.mapAflex = { |self, p|   // average of flex 1 and 2 sets the pitch
         var avg = (p.flex[0] + p.flex[1]) / 2;
         se.syn.grains.set(\rate, se.tlog(avg.linlin(0.2, 0.6, 0, 127), *se.cfg.transp));
     };
@@ -294,8 +299,6 @@ s.waitForBoot {
         se.syn.harm.set(*[\g1, \g2, \g3, \g4].collect { |k, i|
             [k, se.gainCurve(q[i].linlin(-1, 1, 0, 127))]
         }.flatten);
-        se.syn.filter.set(\q, q[0].linlin(-1, 1, 1, 10));
-        se.syn.ring.set(\mix, q[1].linlin(0, 1, 0, 1));
     };
     se.mapBflex = { |self, p|   // average of flex 1 and 2 -> filter frequency
         var avg = (p.flex[0] + p.flex[1]) / 2;
@@ -304,10 +307,6 @@ s.waitForBoot {
     se.mapC = { |self, p|
         var e = se.quat2euler(p.quat);
         se.syn.out.set(\az, e[0], \ele, e[1].neg);
-    };
-    se.mapCflex = { |self, p|   // average of flex 2 and 3 -> ring-mod mix
-        var avg = (p.flex[1] + p.flex[2]) / 2;
-        se.syn.ring.set(\mix, avg.linlin(0, 1, 0, 1));
     };
 
     // ---- motion features (intensity, kick, still) from autoscaled accel + gyro
@@ -351,8 +350,8 @@ s.waitForBoot {
         var p = se.players[i];
         switch(key,
             \flex1,   { p.flex[0] = vals[0]; [\mapAflex, \mapBflex, nil][i] !? { |m| se.perform(m, p) } },
-            \flex2,   { p.flex[1] = vals[0]; se.perform([\mapAflex, \mapBflex, \mapCflex][i], p) },
-            \flex3,   { p.flex[2] = vals[0]; if(i == 2) { se.mapCflex(p) } },
+            \flex2,   { p.flex[1] = vals[0]; [\mapAflex, \mapBflex, nil][i] !? { |m| se.perform(m, p) } },
+            \flex3,   { p.flex[2] = vals[0] },
             \stretch, { p.stretch = vals[0] },
             \accel,   { p.accel = vals.keep(3) },
             \gyro,    {
@@ -411,7 +410,7 @@ s.waitForBoot {
                         se.players[i].quat = current[i];
                         se.players[i].flex = current[i].keep(3).linlin(-1, 1, 0.1, 0.8);
                         se.perform([\mapA, \mapB, \mapC][i], se.players[i]);
-                        se.perform([\mapAflex, \mapBflex, \mapCflex][i], se.players[i]);
+                        [\mapAflex, \mapBflex, nil][i] !? { |m| se.perform(m, se.players[i]) };
                     };
                     2.do { |i| if(now > nextKick[i]) { se.onKick(i); nextKick[i] = now + rrand(6.0, 120.0) } };
                     (1/30).wait;
