@@ -1,1 +1,92 @@
-# Spatial-Entanglements
+# Spatial Entanglements
+
+**A relational musical instrument for collaborative spatial sound.**
+
+It is meant for audiences to interact with spatial sound. Visitors become the players.
+
+![Spatial Entanglements at Ars Electronica 2024](https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/255b1d173587209.6766992f92751.jpg)
+<sub>Spatial Entanglements at Ars Electronica 2024 © Bogi Nagy</sub>
+
+*Spatial Entanglements* is a performative installation. It is made of a mobile 12.1-channel full-sphere Ambisonics dome and three tangible interfaces called "Tense-gritters". The dome is a lightweight tensegrity structure. Each Tense-gritter is a small tensegrity in which the rubber-cord strings are also stretch sensors. An ESP32 with a motion sensor sits at the centre of each Tense-gritter and sends its data to Max/MSP over WiFi using OSC. The motion sensors inside the interfaces control the parameters of a granular synthesis engine.[^1][^2] The sensor data is analysed with Wekinator and mapped to sound processing and to spatialization with IRCAM Spat.
+
+The design builds on ideas from serial composition, where the spatial movement of sound is one musical parameter alongside pitch, duration, intensity and timbre.[^3] These parameters are split across the interfaces, and each interface controls only a few of them. Sound only happens when the players interact, so the participants temporarily form a *spatial audio ensemble*.
+
+Florian Goeschke, Tangible Music Lab, University of Arts Linz
+
+## Contents
+
+```
+spatial-entanglements_interface.maxpat   main patch: Tense-gritter input, sound processing, spatialization
+spatial-entanglements_random.maxpat      autonomous version with randomised control
+snd/                                     source sounds (bees, drainpipe, flageolet, wood, wood-1)
+```
+
+## Getting started
+
+```
+git clone https://github.com/floriangoeschke/Spatial-Entanglements.git
+cd Spatial-Entanglements
+claude
+```
+
+The last command opens [Claude Code](https://claude.com/claude-code) in the project folder. You can use it to explore the patches or adapt them.
+
+Open either patch in Max 8. The sound-file menu reads from `~/MAX 8/max-projects/spatial-entanglements/snd/`. If you clone the repo somewhere else, use **open soundfolder** in the patch to choose `snd/`.
+
+## Interaction gate
+
+The interface patch stays silent until enough players move at the same time. This is done by `p interaction-gate`, which sits between the eight source channels and `spat5.spat~`.
+
+- A Tense-gritter counts as **active** while its gyro magnitude (`gyro-2/3/4-xyz`) is above the threshold. It stays active for the hold time after it stops moving.
+- The sound fades in (300 ms) when at least **2 players** are active, and fades out (2 s) when fewer are.
+- You can set the threshold (default 0.3), the hold time (default 1500 ms) and the number of players needed (1–3) inside the subpatch. It also shows which players are active. **Bypass** keeps the gate open for setup and soundcheck.
+
+Set the threshold on site so that an interface lying still reads as inactive and a gentle movement reads as active.
+
+## Wekinator
+
+The interface patch exchanges data with [Wekinator](http://www.wekinator.org) over OSC. The code for this is in `p iOSCa` → `p WEKI`.
+
+| Direction | Address | Port | Data |
+|---|---|---|---|
+| Max → Wekinator | `/wek/inputs` | `127.0.0.1:6448` | 9 sensor values |
+| Wekinator → Max | `/wek/outputs` | `12000` | 9 values, sent on to `str-1` … `str-9` |
+
+Set Wekinator to 9 inputs and 9 outputs. Use the `/wekinator/control/setInputNames` message in `p "Weki settings"` to name the inputs (`slider1` … `slider9`). The sensor values also reach `str-1` … `str-9` directly, so the patch makes sound without Wekinator running. The random patch does not use Wekinator.
+
+## Requirements
+
+- Max 8
+- IRCAM Spat 5
+- [RTC-lib](https://essl.at/works/rtc.html) (Real Time Composition Library) by Karlheinz Essl. It can also be installed from Max's Package Manager.
+- IRCAM's BITalino R-IoT library ([motion-analysis-max](https://github.com/Ircam-R-IoT/motion-analysis-max)). Both patches use its `max-bitalino-riot` motion-analysis abstractions `intensity`, `kick` and `still`.
+- CNMAT externals and the other third-party externals listed in each patch's dependencies
+- Wekinator, plus the Tense-gritter interfaces (ESP32, OSC over WiFi), for live play
+- An Ambisonics speaker setup, or binaural monitoring
+
+## Gallery
+
+<p>
+<img src="https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/bd9cfc173587209.67681b5f2ad0b.jpg" width="49%">
+<img src="https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/9a0f83173587209.6496d6a5b4783.jpg" width="49%">
+<img src="https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/54e343173587209.6496d6a5b5edf.jpg" width="49%">
+<img src="https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/e1e098173587209.659f017d2b96c.jpg" width="49%">
+<img src="https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/6d3f74173587209.659f017d31ffe.jpg" width="49%">
+<img src="https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/ab9963173587209.6661a5f8c613e.jpeg" width="49%">
+<img src="https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/4e18b1173587209.659f017d3488f.jpg" width="49%">
+<img src="https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/3ea172173587209.6766992eee376.jpeg" width="49%">
+</p>
+<sub>Last image: Spatial Entanglements at SMC 2023 Stockholm © Gergö Fazekas</sub>
+
+Video: https://vimeo.com/838339681 · Project page: [Behance](https://www.behance.net/gallery/173587209/SPATIAL-ENTANGLEMENTS)
+
+## References
+
+[^1]: G. Eckel, M. Rocha Iturbide, B. Becker, "The Development of GiST, a Granular Synthesis Toolkit Based on an Extension of the FOF Generator", *Proceedings of the ICMC*, Banff, 1995. Both patches use Eckel's `g.tfog~` external as their grain engine.
+
+[^2]: K. Essl, *RTC-lib – Real Time Composition Library*, https://essl.at/works/rtc.html
+
+[^3]: K. Stockhausen, "Musik im Raum" (1958). In: *Texte zur Musik*, Vol. 1, DuMont, Cologne, 1963.
+
+- F. Goeschke, "Spatial Entanglements", NIME 2024. https://nime.org/proceedings/2024/nime2024_19.pdf
+- F. Goeschke, "The SonIcosahedron – a spatial (auto)instrument", NIME 2021. https://doi.org/10.21428/92fbeb44.7dca3414
