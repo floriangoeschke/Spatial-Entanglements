@@ -47445,18 +47445,19 @@
 												"box": {
 													"id": "obj-134",
 													"maxclass": "newobj",
-													"numinlets": 0,
-													"numoutlets": 1,
+													"numinlets": 2,
+													"numoutlets": 2,
 													"outlettype": [
-														"bang"
+														"bang",
+														""
 													],
 													"patching_rect": [
 														50.0,
-														30.0,
-														59.0,
+														60.0,
+														50.0,
 														22.0
 													],
-													"text": "keysel 32"
+													"text": "sel 32"
 												}
 											},
 											{
@@ -48459,6 +48460,27 @@
 														46.25
 													]
 												}
+											},
+											{
+												"box": {
+													"id": "obj-134k",
+													"maxclass": "newobj",
+													"text": "key",
+													"numinlets": 0,
+													"numoutlets": 4,
+													"outlettype": [
+														"int",
+														"int",
+														"int",
+														"int"
+													],
+													"patching_rect": [
+														50.0,
+														30.0,
+														40.0,
+														22.0
+													]
+												}
 											}
 										],
 										"lines": [
@@ -49164,6 +49186,18 @@
 														0
 													]
 												}
+											},
+											{
+												"patchline": {
+													"source": [
+														"obj-134k",
+														0
+													],
+													"destination": [
+														"obj-134",
+														0
+													]
+												}
 											}
 										],
 										"styles": [
@@ -49810,18 +49844,19 @@
 								"box": {
 									"id": "obj-134",
 									"maxclass": "newobj",
-									"numinlets": 0,
-									"numoutlets": 1,
+									"numinlets": 2,
+									"numoutlets": 2,
 									"outlettype": [
-										"bang"
+										"bang",
+										""
 									],
 									"patching_rect": [
 										50.0,
-										30.0,
-										59.0,
+										60.0,
+										50.0,
 										22.0
 									],
-									"text": "keysel 32"
+									"text": "sel 32"
 								}
 							},
 							{
@@ -50803,6 +50838,27 @@
 										46.25
 									]
 								}
+							},
+							{
+								"box": {
+									"id": "obj-134k",
+									"maxclass": "newobj",
+									"text": "key",
+									"numinlets": 0,
+									"numoutlets": 4,
+									"outlettype": [
+										"int",
+										"int",
+										"int",
+										"int"
+									],
+									"patching_rect": [
+										50.0,
+										30.0,
+										40.0,
+										22.0
+									]
+								}
 							}
 						],
 						"lines": [
@@ -51563,6 +51619,18 @@
 									],
 									"source": [
 										"obj-98",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-134k",
+										0
+									],
+									"destination": [
+										"obj-134",
 										0
 									]
 								}
@@ -60164,8 +60232,8 @@
 			},
 			{
 				"name": "riotbitalino.maxpat",
-				"bootpath": "~/MAX 8/Packages/aw_lib8/extras/aweixler/ MMJ.school8_awpat/cu´s/cuRiot",
-				"patcherrelativepath": "../../../Packages/aw_lib8/extras/aweixler/ MMJ.school8_awpat/cu´s/cuRiot",
+				"bootpath": "~/MAX 8/Packages/motion-analysis-max-master 2/extras/max-bitalino-riot2",
+				"patcherrelativepath": "../../../Packages/motion-analysis-max-master 2/extras/max-bitalino-riot2",
 				"type": "JSON",
 				"implicit": 1
 			},
@@ -60191,13 +60259,6 @@
 				"implicit": 1
 			},
 			{
-				"name": "keysel.maxpat",
-				"bootpath": "~/MAX 8/Library/_valislib2.8/msgtools/utility",
-				"patcherrelativepath": "../../../Library/_valislib2.8/msgtools/utility",
-				"type": "JSON",
-				"implicit": 1
-			},
-			{
 				"name": "brown-rhythm.maxpat",
 				"bootpath": "~/MAX 8/Packages/RTC-lib_80/patchers/Rhythm",
 				"patcherrelativepath": "../../../Packages/RTC-lib_80/patchers/Rhythm",
@@ -60208,20 +60269,6 @@
 				"name": "trans-log.maxpat",
 				"bootpath": "~/MAX 8/Packages/RTC-lib_80/patchers/Toolbox",
 				"patcherrelativepath": "../../../Packages/RTC-lib_80/patchers/Toolbox",
-				"type": "JSON",
-				"implicit": 1
-			},
-			{
-				"name": "brownian.maxpat",
-				"bootpath": "~/MAX 8/Library/_valislib2.8/msgtools/strukturgeneratoren",
-				"patcherrelativepath": "../../../Library/_valislib2.8/msgtools/strukturgeneratoren",
-				"type": "JSON",
-				"implicit": 1
-			},
-			{
-				"name": "_init.maxpat",
-				"bootpath": "~/MAX 8/Library/_valislib2.8/msgtools/utility",
-				"patcherrelativepath": "../../../Library/_valislib2.8/msgtools/utility",
 				"type": "JSON",
 				"implicit": 1
 			},
