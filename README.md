@@ -7,7 +7,7 @@
 
 *Spatial Entanglements* is a performative installation meant for audiences to interact with spatial sound. It is made of a mobile 12.1-channel full-sphere Ambisonics dome and three tangible interfaces (Tense-gritters). The dome is a lightweight, self-carrying tensegrity structure. The hand-held interfaces are based on the same structural principle. Each interface is eqiuipped with a motion sensor at its centre and flex sensors at each of the handles. An Esp32 sends data to Max/MSP over WiFi using OSC. The motion sensors as well as the flex sensors inside the interfaces control the parameters of a granular synthesis engine.[^1][^2] The sensor data is analysed with Wekinator and mapped to both sound processing and to spatialization using IRCAM's Spat library.
 
-The design builds on ideas from serial composition, where the spatial movement of sound is treated as one musical parameter alongside pitch, duration, intensity and timbre.[^3] These parameters are split across the interfaces, and each interface controls combinations of them. All musical parameters can only be changed when three players interact, asking participants to temporarily form a *spatial audio ensemble*.
+The design builds on ideas from serial composition, where the spatial movement of sound is treated as one musical parameter alongside pitch, duration, intensity and timbre.[^3] These parameters are split across the interfaces, and each interface controls combinations of them. All musical parameters can only be changed when at least two players interact, asking participants to temporarily form a *spatial audio ensemble*.
 
 Florian Goeschke, Tangible Music Lab, University of Arts Linz 2024
 
