@@ -5,11 +5,11 @@
 ![Spatial Entanglements at Ars Electronica 2024](https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/255b1d173587209.6766992f92751.jpg)
 <sub>Spatial Entanglements at Ars Electronica 2024 © Bogi Nagy</sub>
 
-*Spatial Entanglements* is a performative installation meant for audiences to interact with spatial sound. It is made of a mobile 12.1-channel full-sphere Ambisonics dome and three tangible interfaces called "Tense-gritters". The dome is a lightweight tensegrity structure. Each Tense-gritter is a small tensegrity in which the rubber-cord strings are also stretch sensors. An ESP32 with a motion sensor sits at the centre of each Tense-gritter and sends its data to Max/MSP over WiFi using OSC. The motion sensors inside the interfaces control the parameters of a granular synthesis engine.[^1][^2] The sensor data is analysed with Wekinator and mapped to sound processing and to spatialization with IRCAM Spat.
+*Spatial Entanglements* is a performative installation meant for audiences to interact with spatial sound. It is made of a mobile 12.1-channel full-sphere Ambisonics dome and three tangible interfaces (Tense-gritters). The dome is a lightweight, self-carrying tensegrity structure. The hand-held interfaces are based on the same structural principle. Each interface is eqiuipped with a motion sensor at its centre and flex sensors at each of the handles. An Esp32 sends data to Max/MSP over WiFi using OSC. The motion sensors as well as the flex sensors inside the interfaces control the parameters of a granular synthesis engine.[^1][^2] The sensor data is analysed with Wekinator and mapped to both sound processing and to spatialization using IRCAM's Spat library.
 
-The design builds on ideas from serial composition, where the spatial movement of sound is one musical parameter alongside pitch, duration, intensity and timbre.[^3] These parameters are split across the interfaces, and each interface controls only a few of them. Sound only happens when the players interact, so the participants temporarily form a *spatial audio ensemble*.
+The design builds on ideas from serial composition, where the spatial movement of sound is treated as one musical parameter alongside pitch, duration, intensity and timbre.[^3] These parameters are split across the interfaces, and each interface controls combinations of them. All musical parameters can only be changed when three players interact, asking participants to temporarily form a *spatial audio ensemble*.
 
-Florian Goeschke, Tangible Music Lab, University of Arts Linz
+Florian Goeschke, Tangible Music Lab, University of Arts Linz 2024
 
 ## Contents
 
