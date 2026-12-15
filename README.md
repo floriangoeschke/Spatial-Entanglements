@@ -84,5 +84,5 @@ Video: https://vimeo.com/838339681 · Project page: [Behance](https://www.behanc
 
 [^3]: K. Stockhausen, "Musik im Raum" (1958). In: *Texte zur Musik*, Vol. 1, DuMont, Cologne, 1963.
 
-- F. Goeschke, "Spatial Entanglements", NIME 2024. https://nime.org/proceedings/2024/nime2024_19.pdf
+- E. Tomás, F. Goeschke, M. Kaltenbrunner, "Exploring Design Patterns for Spatial Instruments: User-Driven Strategies, Spatialized Synthesis and Loudspeaker Topologies", NIME 2024. https://nime.org/proceedings/2024/nime2024_19.pdf
 - F. Goeschke, "The SonIcosahedron – a spatial (auto)instrument", NIME 2021. https://doi.org/10.21428/92fbeb44.7dca3414
