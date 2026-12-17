@@ -3,8 +3,8 @@
 *Spatial Entanglements* grew out of the iOSCahedron, a hand-held
 spatialization instrument for a single player. A first draft was shown at
 NIME 2021, and the instrument was described at Audio Mostly 2022.[^1] It is
-an icosahedral frame with a motion sensor at its centre and stretch sensors on its sides. Turning, bending and
-compressing it lets the player navigate a granular synthesis engine and a
+an icosahedral frame with a motion sensor at its centre and stretch sensors
+on its sides. Turning, bending and compressing it lets the player navigate a granular synthesis engine and a
 spatialization system at the same time: pitch, intensity, the position of
 the grains in the sound file, ring modulation, harmonizer, diffusion and
 panning are all driven at once by a few sensor values. This "few-to-many"
@@ -23,8 +23,8 @@ gesture, each parameter was given an everyday object: a chest expander for
 coffee mill for **motion** or rotation, a kettlebell for **pitch**, and a CD
 shelf for **timbre** (objects placed in its slots, read by a multiplexer). A
 second round grouped the parameters into fewer, combined roles. That
-grouping set the rule that the final system still follows: each interface holds only a small, fixed share of the
-musical parameters, none of them can make sound on its own, and only the
+grouping set the rule that the final system still follows: each interface
+holds only a small, fixed share of the musical parameters, none of them can make sound on its own, and only the
 combined actions of several players produce, shape and move it. Nicolas
 Bourriaud's *Relational Aesthetics*[^2] provided the approach of playing
 spatial audio as a shared, relational situation rather than as a solo
@@ -33,9 +33,9 @@ performance.
 To have a deployable structure I could travel with, I chose a lightweight
 construction for both the interfaces and the loudspeaker dome. Tensegrity,
 as a self-supporting structure, provided the right starting point.
-Tensegrities, Buckminster Fuller's term for structures in which compression
-members float in a continuous net of tension, were explored artistically by
-Kenneth Snelson. The collection of reference images made
+Tensegrity is Buckminster Fuller's term for structures in which compression
+members float in a continuous net of tension; Kenneth Snelson explored them
+artistically. The collection of reference images made
 between January and May 2023 follows several lines through the topic:
 Snelson's towers and early sculptures, physical tensegrity models from the
 engineering literature, tensegrities with curved struts, deployable and
@@ -44,8 +44,8 @@ of their strings. In February 2023 the first prototypes, the
 *Tense-gritters*, were built from bent rods held in shape by strings. The
 name combines Fuller's term with *critters*, referring to the particular
 behaviour their wobbly structure gives them. The curved
-struts made from spring steel provide the flexible structure; they give way when squeezed and come back when
-released, which turns the structure itself into something to play. In a
+struts, made of spring steel, make the structure flexible: it gives way when
+squeezed and comes back when released, which turns the structure itself into something to play. In a
 first version the strings were rubber stretch sensors; these were then
 replaced by flex sensors attached to the handles, so that the deformation
 of the whole body, not only its rotation, could be read. This became the
