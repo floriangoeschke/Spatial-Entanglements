@@ -44,7 +44,7 @@ of their strings. In February 2023 the first prototypes, the
 *Tense-gritters*, were built from bent rods held in shape by strings. The
 name combines Fuller's term with *critters*, referring to the particular
 behaviour their wobbly structure gives them. The curved
-struts make them springy: they give way when squeezed and come back when
+struts made from spring steel provide the flexible structure; they give way when squeezed and come back when
 released, which turns the structure itself into something to play. In a
 first version the strings were rubber stretch sensors; these were then
 replaced by flex sensors attached to the handles, so that the deformation
