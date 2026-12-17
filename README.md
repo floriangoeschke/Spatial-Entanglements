@@ -9,6 +9,8 @@
 
 The design builds on ideas from serial composition, where the spatial movement of sound is treated as one musical parameter alongside pitch, duration, intensity and timbre.[^3] These parameters are split across the interfaces, and each interface controls combinations of them. All musical parameters can only be changed when at least two players interact, asking participants to temporarily form a *spatial audio ensemble*.
 
+How the project developed, from the iOSCahedron through everyday objects for each serial parameter to the tensegrity prototypes: [docs/RESEARCH.md](docs/RESEARCH.md).
+
 Florian Goeschke, Tangible Music Lab, University of Arts Linz 2024
 
 ## Contents
@@ -19,6 +21,8 @@ spatial-entanglements_random.maxpat      autonomous version with randomised cont
 snd/                                     source sounds (bees, drainpipe, flageolet, wood, wood-1)
 se.autoscale.maxpat, harm-gran2~.maxpat    helper abstractions used by the patches
 sc/                                        SuperCollider version (open alternative, see sc/README.md)
+arduino/                                   firmware for the three Tense-gritters (ESP32, see arduino/README.md)
+docs/RESEARCH.md                           the research process: serial parameters, objects, tensegrity prototypes
 ```
 
 ## Getting started
