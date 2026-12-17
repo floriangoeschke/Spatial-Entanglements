@@ -54,7 +54,7 @@ lightweight 12.1-channel Ambisonics dome built with Ottosonics; during
 spring 2023 several speaker layouts were tested as IEM AllRAD decoder
 configurations before the dome settled on the icosahedron.
 
-<img src="img/kritter-1.jpg" width="33%"> <img src="img/kritter-2.jpg" width="33%"> <img src="img/kritter-3.jpg" width="33%">
+<p><img src="img/kritter-bw-1.jpg" width="32%"><img src="img/kritter-bw-2.jpg" width="32%"><img src="img/kritter-bw-3.jpg" width="32%"></p>
 
 In the current version each Tense-gritter carries an ESP32 with a BNO055
 motion sensor at its centre and four flex sensors in its handles. The
