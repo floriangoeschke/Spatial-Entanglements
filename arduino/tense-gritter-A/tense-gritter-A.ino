@@ -45,13 +45,6 @@ int flexPin = 0;
 int flexPinAvg = 0;
 
 
-int flexValue1 = analogRead(39);    //Thing plus: 39  !!                                                                      
-int flexValue2 = analogRead(36);    //Thing plus: 36  !!
-int flexValue3 = analogRead(32);    //Thing plus: 32  !!
-int flexValue4 = analogRead(33);  ////Thing plus: 33  !!
-
-    
-int flexAvg4 = (int)(flexValue1 + flexValue2 + flexValue3 + flexValue4) / 4;
 
 
 //flex sensors
@@ -218,8 +211,6 @@ void loop() {
     flexNorm[3] = (flexValue[3]-flexMin[3])/(flexMax[3]-flexMin[3]);
 
 
-    /*int flexAvg4 =(flexNorm[1] + flexNorm[2] + flexNorm[3] + flexNorm[4]) / 4;
-    Serial.println(flexAvg4);*/
     
 
     OSCMessage msg1("/esp/flexValue1");
@@ -240,37 +231,13 @@ void loop() {
     msg2.empty();
     
 
-    OSCMessage msg3("/esp/flexValue3");
-    msg3.add((float) flexNorm[2]);
-
-    udp.beginPacket(udpAddress, udpPort);
-    msg3.send(udp);
-    udp.endPacket();
-    msg3.empty();
 
 
-    OSCMessage msg4("/esp/flexValue4");
-    msg4.add((float) flexNorm[3]);
 
-    udp.beginPacket(udpAddress, udpPort);
-    msg4.send(udp);
-    udp.endPacket();
-    msg4.empty();
-
-    OSCMessage msg5("/esp/flexAvg4");
-    msg4.add((float) flexNorm[3]);
-
-    udp.beginPacket(udpAddress, udpPort);
-    msg5.send(udp);
-    udp.endPacket();
-    msg5.empty();
 
     Serial.println("-----------------------------------------------------------");
     Serial.print("flex1: "); Serial.print(flexNorm[0]); Serial.println("  ");
     Serial.print("flex2: "); Serial.print(flexNorm[1]); Serial.println("  ");
-    Serial.print("flex3: "); Serial.print(flexNorm[2]); Serial.println("  ");
-    Serial.print("flex4: "); Serial.print(flexNorm[3]); Serial.println("  ");
-    Serial.println("flexAvg4: ");Serial.print(flexAvg4); Serial.println("  ");
 
 delay(100);
 
