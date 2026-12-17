@@ -36,7 +36,7 @@ This matches the Max patch: `p shredder` → `p Harmonizer` → `p Ringmodulator
 
 The filter Q (1) and the ring-mod mix (76/127) stay fixed unless Wekinator controls them, as in the Max patch.
 
-Each interface sends `/esp/flexValue1…3`, `/esp/stretchValue3|4`, `/esp/accel`, `/esp/gyro` and `/esp/quat`, the same as for the Max patch.
+Each interface sends `/esp/flexValue1…4`, `/esp/accel`, `/esp/gyro` and `/esp/quat`, the same as for the Max patch.
 
 **Motion features.** The script works these out from the auto-scaled accelerometer and gyro data, as `p iosca-analyse` does in Max:
 
@@ -46,7 +46,7 @@ Each interface sends `/esp/flexValue1…3`, `/esp/stretchValue3|4`, `/esp/accel`
 
 **Interaction gate.** The sound fades in when at least 2 players move at the same time (gyro magnitude ≥ 0.3, with a 1.5 s hold). Use **Bypass gate** for soundcheck.
 
-**Wekinator.** The 9 flex and stretch values are sent to `127.0.0.1:6448` as `/wek/inputs`, in the same order as the Max patch. Outputs arriving on port 12000 (`/wek/outputs`, range 0–1) are mapped as in Max: output 1 → grain pitch, 2 → filter Q, 3 → ring-mod mix. Outputs 4–9 are free; they are stored in `~se.weki`, and you can map them in `~se.onWeki`.
+**Wekinator.** The 9 flex values are sent to `127.0.0.1:6448` as `/wek/inputs`, in the same order as the Max patch. Outputs arriving on port 12000 (`/wek/outputs`, range 0–1) are mapped as in Max: output 1 → grain pitch, 2 → filter Q, 3 → ring-mod mix. Outputs 4–9 are free; they are stored in `~se.weki`, and you can map them in `~se.onWeki`.
 
 ## Settings
 

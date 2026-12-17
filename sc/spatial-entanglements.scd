@@ -87,7 +87,7 @@ se.quat2euler = { |self, q|
 se.players = 3.collect { |i|
     (
         name: ["A", "B", "C"][i],
-        flex: [0, 0, 0], stretch: 0,
+        flex: [0, 0, 0, 0],
         accel: [0, 0, 0], gyro: [0, 0, 0], quat: [1, 0, 0, 0],
         lastMove: -100, active: false,
         scalers: 6.collect { se.newScaler() },
@@ -352,7 +352,7 @@ s.waitForBoot {
             \flex1,   { p.flex[0] = vals[0]; [\mapAflex, \mapBflex, nil][i] !? { |m| se.perform(m, p) } },
             \flex2,   { p.flex[1] = vals[0]; [\mapAflex, \mapBflex, nil][i] !? { |m| se.perform(m, p) } },
             \flex3,   { p.flex[2] = vals[0] },
-            \stretch, { p.stretch = vals[0] },
+            \flex4,   { p.flex[3] = vals[0] },
             \accel,   { p.accel = vals.keep(3) },
             \gyro,    {
                 p.gyro = vals.keep(3);
@@ -368,7 +368,7 @@ s.waitForBoot {
         thisProcess.openUDPPort(port);
         [
             ['/esp/flexValue1', \flex1], ['/esp/flexValue2', \flex2], ['/esp/flexValue3', \flex3],
-            ['/esp/stretchValue3', \stretch], ['/esp/stretchValue4', \stretch],
+            ['/esp/flexValue4', \flex4],
             ['/esp/accel', \accel], ['/esp/gyro', \gyro], ['/esp/quat', \quat]
         ].do { |pair|
             var key = ("se_" ++ i ++ pair[1] ++ pair[0].asString.last).asSymbol;
@@ -378,7 +378,7 @@ s.waitForBoot {
         };
     };
 
-    // ---- Wekinator: send the 9 flex/stretch values, receive 9 outputs
+    // ---- Wekinator: send the 9 flex values, receive 9 outputs
     thisProcess.openUDPPort(se.cfg.wekiPort);
     OSCdef(\se_weki, { |msg| se.weki = msg.drop(1); se.onWeki(se.weki) }, '/wek/outputs', recvPort: se.cfg.wekiPort);
     se.oscKeys.add(\se_weki);
@@ -386,8 +386,8 @@ s.waitForBoot {
         loop {
             var a = se.players[0], b = se.players[1], c = se.players[2];
             se.cfg.wekiAddr.sendMsg('/wek/inputs',
-                a.flex[0], a.flex[1], b.flex[0], b.flex[1], b.stretch,
-                c.flex[0], c.flex[1], c.flex[2], c.stretch);
+                a.flex[0], a.flex[1], b.flex[0], b.flex[1], b.flex[2] ? 0,
+                c.flex[0], c.flex[1], c.flex[2] ? 0, c.flex[3] ? 0);
             (1/30).wait;
         }
     }.play;

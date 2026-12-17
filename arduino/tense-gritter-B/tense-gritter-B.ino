@@ -231,7 +231,7 @@ void loop() {
     msg2.empty();
     
 
-    OSCMessage msg3("/esp/stretchValue3");
+    OSCMessage msg3("/esp/flexValue3");
     msg3.add((float) flexNorm[2]);
 
     udp.beginPacket(udpAddress, udpPort);
@@ -245,7 +245,7 @@ void loop() {
     Serial.println("-----------------------------------------------------------");
     Serial.print("flex1: "); Serial.print(flexNorm[0]); Serial.println("  ");
     Serial.print("flex2: "); Serial.print(flexNorm[1]); Serial.println("  ");
-    Serial.print("stretchValue3: "); Serial.print(flexNorm[2]); Serial.println("  ");
+    Serial.print("flex3: "); Serial.print(flexNorm[2]); Serial.println("  ");
 
 delay(100);
 

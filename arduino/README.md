@@ -1,7 +1,7 @@
 # Tense-gritter firmware
 
 One sketch per interface. Each ESP32 reads a BNO055 motion sensor (I²C) and
-up to four flex/stretch sensors, smooths the flex readings (exponential moving average,
+two to four flex sensors, smooths the flex readings (exponential moving average,
 α = 0.1), scales each one to 0–1, and sends everything as OSC over WiFi to
 the computer running Max.
 
@@ -21,8 +21,8 @@ Each interface sends what `p iOSCa` in the Max patch routes on its port:
 | Interface | Sensor values (one float each, 0–1) |
 |---|---|
 | A | `/esp/flexValue1`, `/esp/flexValue2` |
-| B | `/esp/flexValue1`, `/esp/flexValue2`, `/esp/stretchValue3` |
-| C | `/esp/flexValue1`, `/esp/flexValue2`, `/esp/flexValue3`, `/esp/stretchValue4` |
+| B | `/esp/flexValue1` … `/esp/flexValue3` |
+| C | `/esp/flexValue1` … `/esp/flexValue4` |
 
 All three also send:
 

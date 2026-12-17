@@ -73,7 +73,7 @@ The interface patch exchanges data with [Wekinator](http://www.wekinator.org) ov
 
 | Direction | Address | Port | Data |
 |---|---|---|---|
-| Max → Wekinator | `/wek/inputs` | `127.0.0.1:6448` | 9 values, sent at most every 33 ms: A flex 1, flex 2; B flex 1, flex 2, stretch; C flex 1, flex 2, flex 3, stretch |
+| Max → Wekinator | `/wek/inputs` | `127.0.0.1:6448` | 9 values, sent at most every 33 ms: A flex 1, 2; B flex 1, 2, 3; C flex 1, 2, 3, 4 |
 | Wekinator → Max | `/wek/outputs` | `12000` | 9 values (0–1), sent on to `str-1` … `str-9` |
 
 Set Wekinator to 9 inputs and 9 outputs, each output in the range 0–1. Use the `/wekinator/control/setInputNames` message in `p "Weki settings"` to name the inputs (`slider1` … `slider9`). These outputs are connected to sound parameters:

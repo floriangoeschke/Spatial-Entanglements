@@ -4877,7 +4877,7 @@
 														300.0,
 														29.0
 													],
-													"text": "to Weki (9 flex/stretch values, max. every 33 ms)"
+													"text": "to Weki (9 flex values, max. every 33 ms)"
 												}
 											},
 											{
@@ -9555,7 +9555,7 @@
 										949.0,
 										22.0
 									],
-									"text": "route /esp/flexValue1 /esp/flexValue2 /esp/flexValue3 /esp/stretchValue4 /esp/accel /esp/gyro /esp/quat /esp/orientation"
+									"text": "route /esp/flexValue1 /esp/flexValue2 /esp/flexValue3 /esp/flexValue4 /esp/accel /esp/gyro /esp/quat /esp/orientation"
 								}
 							},
 							{
@@ -9587,7 +9587,7 @@
 										949.0,
 										22.0
 									],
-									"text": "route /esp/flexValue1 /esp/flexValue2 /esp/stretchValue3 /esp/accel /esp/gyro /esp/quat /esp/orientation"
+									"text": "route /esp/flexValue1 /esp/flexValue2 /esp/flexValue3 /esp/accel /esp/gyro /esp/quat /esp/orientation"
 								}
 							},
 							{

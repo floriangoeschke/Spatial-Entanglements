@@ -56,17 +56,20 @@ with Ottosonics loudspeakers.
 <p><img src="img/kritter-bw-1.jpg" width="32%"><img src="img/kritter-bw-2.jpg" width="32%"><img src="img/kritter-bw-3.jpg" width="32%"></p>
 
 In the current version each Tense-gritter carries an ESP32 with a BNO055
-motion sensor at its centre and two to four flex and stretch sensors in
-its handles. The
-firmware ([arduino/](../arduino)) smooths and scales the flex readings and
-sends them, together with orientation, acceleration, rotation and
+motion sensor at its centre and two to four flex sensors in its handles.
+The firmware ([arduino/](../arduino)) smooths and scales the flex readings
+and sends them, together with orientation, acceleration, rotation and
 quaternion data, as OSC over WiFi to Max. There Wekinator learns a mapping
-from the nine flex and stretch values to the pitch, offset and duration of
-a granular engine. The sound is then placed and moved with IRCAM's Spat in
-third-order Ambisonics on the dome. An interaction gate keeps the system
-silent until at least two players move at the same time. The
-project was shown at SMC 2023 in Stockholm and at Ars Electronica 2024.
+from the nine flex values to the pitch of a granular engine, the Q of a
+filter, and the mix of a ring modulator applied to a harmonizer based on
+CNMAT's `harm-gran2~`. The sound is then placed and moved with IRCAM's Spat
+in third-order Ambisonics on the dome. An interaction gate keeps the system
+silent until at least two players move at the same time. The project was
+shown at SMC 2023 in Stockholm and at Ars Electronica 2024. This work has
+been discussed as one strategy for spatial audio instruments.[^3]
 
 [^1]: Florian Goeschke, "The iOSCahedron: Developing a Hybrid Spatialization Instrument," in *Proceedings of the 17th International Audio Mostly Conference*, 2022, <https://doi.org/10.1145/3561212.3561232>.
 
 [^2]: Nicolas Bourriaud, *Relational Aesthetics* (Dijon: Les Presses du réel, 2002).
+
+[^3]: Enrique Tomás, Florian Goeschke, and Martin Kaltenbrunner, "Exploring Design Patterns for Spatial Instruments: User-Driven Strategies, Spatialized Synthesis and Loudspeaker Topologies," in *Proceedings of the International Conference on New Interfaces for Musical Expression (NIME)*, 2024, <https://nime.org/proceedings/2024/nime2024_19.pdf>.
