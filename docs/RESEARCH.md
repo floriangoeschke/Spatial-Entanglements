@@ -13,7 +13,7 @@ next step was to open it up: to split the parameters that one person
 controlled across several interfaces and several players, and to see what
 kind of playing emerges when no one controls everything.
 
-<img src="img/iOSCahedron.jpg" width="49%">
+<img src="img/iOSCahedron.jpg" width="100%">
 
 The starting point for the split was serial composition, which treats the
 movement of sound in space as a musical parameter in its own right, beside
